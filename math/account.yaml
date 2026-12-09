@@ -1,0 +1,38 @@
+# Paper-account rules. Educational. Not a brokerage configuration.
+# Source: PLAYBOOK.md in the Dec 9, 2026 seed. Paper only.
+
+account:
+  currency: USD
+  starting_cash: 100000.00
+  opened: 2026-12-09
+  paper_only: true
+  commissions: 0
+
+risk:
+  # Hard cap. Conviction table below can only be tighter.
+  max_risk_per_trade_pct: 0.02
+  max_open_event_trades: 3
+  defined_risk_only: true
+  naked_short_options: false
+
+# Risk budget is max loss of the position, as a fraction of starting equity
+# until the weekly review changes the base. At $100,000 the dollar caps are
+# $500, $1,000, $1,500, $2,000, $2,000.
+conviction_risk_pct:
+  1: 0.005
+  2: 0.010
+  3: 0.015
+  4: 0.020
+  5: 0.020
+
+exits:
+  credit_take_profit_fraction_of_max_gain: 0.50
+  credit_stop_when_cost_to_close_is_multiple_of_credit: 2.0
+  debit_take_profit_fraction_of_max_gain: [0.60, 0.70]
+  debit_stop_fraction_of_debit_lost: 0.50
+  hold_through_expiration: false
+
+pricing:
+  entry: mid_of_bid_ask
+  timezone: America/Chicago
+  require_timestamp_and_source: true
